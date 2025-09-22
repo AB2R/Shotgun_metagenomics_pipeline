@@ -1,0 +1,53 @@
+{
+    "abricate": {
+        "threads": 8,
+        "minid": 80,
+        "mincov": 80
+    },
+    "abundance": {
+        "threads": 8
+    },
+    "bacmet": {
+        "threads": 8,
+        "database_path": "./database/bacmet/BacMet2_EXP",
+        "bacmet_scan": "./database/bacmet/BacMet-Scan"
+    },
+    "bowtie2": {
+        "threads": 8
+    },
+    "fastqc": {
+        "threads": 4
+    },
+    "filter_contig": {
+        "min_coverage": 10,
+        "contig_len": 1000
+    },
+    "kraken2": {
+        "threads": 16,
+        "database": "./database/k2_standard_database"
+    },
+    "megahit": {
+        "threads": 16,
+        "min-contig-len": 1000,
+        "others_options": "--force"
+    },
+    "metaphlan":{
+        "threads": 8
+    },
+
+    "metaquast": {
+        "process_analysis": "False",
+        "threads": 8
+    },
+    "mge": {
+        "threads": 8,
+        "database": "./database/MGE_database"
+    },
+    "seqkit": {
+        "threads": 8
+    },
+    "trimmomatic": {
+        "threads": 8,
+        "adapter": "NexteraPE-PE.fa"
+    }
+}

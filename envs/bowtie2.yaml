@@ -1,0 +1,8 @@
+name: bowtie2
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - bowtie2=2.5.1
+  - samtools=1.17
+  - seqtk=1.3

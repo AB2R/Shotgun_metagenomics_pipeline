@@ -37,39 +37,37 @@ def get_all_output_files(config):
     """
     list_files = []
 
-    for samples in config["samples"]:
+    for sample in config["samples"]:
         ### Reads processing
         #fastqc
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/reads_processing/fastqc/before_filtering/{sample['SampleID']}_R1_fastqc_before.html")
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/reads_processing/fastqc/before_filtering/{sample['SampleID']}_R2_fastqc_before.html")
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/reads_processing/fastqc/after_filtering/{sample['SampleID']}_R1_fastqc_after.html")
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/reads_processing/fastqc/after_filtering/{sample['SampleID']}_R2_fastqc_after.html")
-        #fastp
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/reads_processing/fastp/{sample['SampleID']}_fastp.html")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/reads_processing/fastqc/{sample['sampleID']}_R1_fastqc.html")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/reads_processing/fastqc/{sample['sampleID']}_R2_fastqc.html")
         #reads filtered
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/reads_processing/reads_filtering/{sample['SampleID']}_clean_filtered_R1.fastq.gz")
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/reads_processing/reads_filtering/{sample['SampleID']}_clean_filtered_R2.fastq.gz")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/reads_processing/{sample['sampleID']}_clean_R1.fastq.gz")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/reads_processing/{sample['sampleID']}_clean_R2.fastq.gz")
 
         ### metagenome
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/metagenome/filter_metagenome/{sample['SampleID']}_clean_metagenome.fa")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/metagenome/filter_metagenome/{sample['sampleID']}_clean_metagenome.fa")
         
         ### taxonomy
         #metaphlan
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/taxonomy/metaphlan/{sample['SampleID']}_metaphlan_profile.txt")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/taxonomy/metaphlan/{sample['sampleID']}_metaphlan_profile.txt")
         #kraken2
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/taxonomy/kraken2/{sample['SampleID']}_kraken2_output.tsv")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/taxonomy/kraken2/{sample['sampleID']}_kraken2_output.tsv")
 
         ### annotation
         #prodigal
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/annotation/prodigal/{sample['SampleID']}_genes_coords.gbk")
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/annotation/prodigal/{sample['SampleID']}_genes_proteins.faa")
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/annotation/prodigal/{sample['SampleID']}_genes_nucleotides.fna")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/annotation/prodigal/{sample['sampleID']}_genes_coords.gbk")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/annotation/prodigal/{sample['sampleID']}_genes_proteins.faa")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/annotation/prodigal/{sample['sampleID']}_genes_nucleotides.fna")
         #abricate
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/annotation/abricate/{sample['SampleID']}_ARG.ncbi.tab")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/annotation/abricate/{sample['sampleID']}_ARG.ncbi.tab")
         #bacmet
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/annotation/bacmet/{sample['SampleID']}_BRG_MRG_bacmet.txt.table")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/annotation/bacmet/{sample['sampleID']}_BRG_MRG_bacmet.txt.table")
         #mge
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/annotation/mge/{sample['SampleID']}_result_blast.txt")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/annotation/mge/{sample['sampleID']}_result_blast.txt")
         #reads_abundance
-        list_files.append(f"{PROJECTNAME}/{sample['SampleID']}/annotation/abundance/{sample['SampleID']}_reads_abundance.tab")
+        list_files.append(f"{PROJECTNAME}/{sample['sampleID']}/annotation/abundance/{sample['sampleID']}_reads_abundance.tab")
+
+    return list_files
 

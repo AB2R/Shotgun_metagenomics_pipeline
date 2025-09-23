@@ -3,7 +3,7 @@ configfile: "config/config.json"
 configfile: "config/config_tools.json"
 
 include: "scripts/functions.py"
-PROJECT_NAME = config['project_name']
+PROJECTNAME = config['project_name']
 RAW_READS_FASTQ = config['reads_path_file']
 
 ### Import rules

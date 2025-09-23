@@ -89,7 +89,7 @@ rule genes_bowtie_build:
     conda:
         "../envs/bowtie2.yaml"
     threads:
-        config['genes_bowtie_build']['threads']
+        config['abundance']['threads']
     shell:
         """
         bowtie2-build --threads {threads} {input.gene_nucleotides} {params.genes_basename} 2>{log}

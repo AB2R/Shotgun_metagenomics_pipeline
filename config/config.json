@@ -1,8 +1,8 @@
 {
     "project_name": "METARES",
-    "read_path_file": "raw_reads",
+    "reads_path_file": "raw_reads/",
     "genome_Sus_scrofa" : "",
-    "sample": [
+    "samples": [
         {
             "sampleID": "DH17"
         },

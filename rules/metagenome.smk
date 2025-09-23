@@ -76,7 +76,7 @@ rule filter_contig:
     output:
         contig_id_list = f"{PROJECTNAME}/{{sample}}/metagenome/filter_metagenome/{{sample}}_metagenome_ID.list"
     params:
-        contig_len = config['filter_contig']['contig_len']
+        contig_len = config['filter_contig']['contig_len'],
         min_coverage = config['filter_contig']['min_coverage']
     shell:
         """

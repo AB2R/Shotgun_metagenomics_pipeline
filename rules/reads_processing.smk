@@ -3,8 +3,8 @@ rule fastqc:
         raw_R1 = f"{RAW_READS_FASTQ}/{{sample}}_R1.fastq.gz",
         raw_R2 = f"{RAW_READS_FASTQ}/{{sample}}_R2.fastq.gz"
     output:
-        html_R1 = f"{PROJECTNAME}/{{sample}}/reads_processing/fastqc/{{sample}}_R1_fastqc_before.html",
-        html_R2 = f"{PROJECTNAME}/{{sample}}/reads_processing/fastqc/{{sample}}_R2_fastqc_before.html"
+        html_R1 = f"{PROJECTNAME}/{{sample}}/reads_processing/fastqc/{{sample}}_R1_fastqc.html",
+        html_R2 = f"{PROJECTNAME}/{{sample}}/reads_processing/fastqc/{{sample}}_R2_fastqc.html"
     log:
         f"{PROJECTNAME}/logs/{{sample}}/{{sample}}_fastqc.log"
     conda:
@@ -84,8 +84,8 @@ rule align_sus_scrofa_genome:
         -x {params.index_basename} \
         -1 {input.paired_R1} \
         -2 {input.paired_R2} \
-        -r {unpaired_R1},{unpaired_R2} | \
-        samtools view -b -@ {threads} - > {output.alignement_host_bam} \
+        -r {input.unpaired_R1},{input.unpaired_R2} | \
+        samtools view -b -@ {threads} - > {output.bam_align} \
         2>>{log}
         """
 
